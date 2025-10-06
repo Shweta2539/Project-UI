@@ -1,0 +1,556 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100%;
+    border: 1px solid black;
+}
+/* Basic Header Layout */
+#header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: black;
+    padding: 16px 4vw;
+    box-sizing: border-box;
+    
+}
+
+#header #logo {
+    flex: 1 1 25%;
+}
+
+#header #logo img {
+    max-width: 160px;
+    height: auto;
+    display: block;
+}
+
+#header #navbar {
+    flex: 1 1 40%;
+   
+}
+
+#header #navbar nav {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+}
+
+#header #navbar nav a {
+    color: #f1ebeb;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 8px 0;
+    transition: color 0.3s;
+}
+
+#header #navbar nav a:hover {
+    color: #21d4fd;
+}
+
+/* Social icons container */
+#header #icon {
+    flex: 1 1 25%;
+    text-align: right;
+    color: aliceblue;
+}
+
+#header #icon i {
+    font-size: 1.25rem;
+    margin-left: 14px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+#header #icon i:hover {
+    color: #21d4fd;
+}
+
+/* Mobile Menu icon */
+#header #menue {
+    display: none;
+    flex: 1 1 10%;
+    color: aliceblue;
+    font-size: 1.8rem;
+    cursor: pointer;
+    text-align: right;
+    
+}
+
+/* Hide checkbox input */
+#header #menu-toggle {
+    display: none;
+}
+
+/* Responsive Styles for Mobile */
+@media (max-width: 900px) {
+    #header {
+        padding: 14px 3vw;
+    }
+    #header #logo {
+        flex: 1 1 40%;
+    }
+    #header #navbar {
+        flex: 1 1 100%;
+        order: 3;
+        width: 100%;
+        display: none; /* hidden by default */
+        background-color: black;
+        padding: 10px 0;
+    }
+
+    /* Show navbar when checkbox is checked */
+    #header #menu-toggle:checked + nav {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        justify-content: flex-start;
+    }
+    #header #navbar nav a {
+        padding: 12px 8px;
+        font-size: 1.2rem;
+    }
+
+    #header #menue {
+        display: block;
+        flex: 1 1 15%;
+        order: 2;
+    }
+    #header #icon {
+        flex: 1 1 30%;
+        order: 4;
+        text-align: right;
+        font-size: 1.15rem;
+    }
+}
+
+/* Smaller screens */
+@media (max-width: 480px) {
+    #header #logo img {
+        max-width: 130px;
+    }
+    #header #navbar nav a {
+        font-size: 1rem;
+        padding: 10px 6px;
+    }
+    #header #icon i {
+        font-size: 1.05rem;
+        margin-left: 12px;
+    }
+    #header #menue {
+        font-size: 1.6rem;
+    }
+}
+#Hero {
+    position: relative;
+    width: 100%;
+    min-height: 580px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('image5.png') center center/cover no-repeat;
+    color: #fff;
+    text-align: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+#Hero > div {
+    max-width: 700px;
+}
+
+#Hero h1 {
+    font-size: 4.5rem;
+    font-weight: 400;
+    margin: 0 0 18px 0;
+    text-transform: capitalize;
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.1em;
+}
+
+#Hero p {
+    font-size: 1.3rem;
+    margin: 12px 0 36px 0;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+}
+
+
+
+
+
+/* Responsive - tablets and smaller */
+@media (max-width: 900px) {
+    #Hero {
+        min-height: 480px;
+        padding: 0 12px;
+    }
+    #Hero h1 {
+        font-size: 3rem;
+    }
+    #Hero p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+    }
+    
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #Hero {
+        min-height: 360px;
+        padding: 0 8px;
+    }
+    #Hero h1 {
+        font-size: 2.2rem;
+        margin-bottom: 12px;
+    }
+    #Hero p {
+        font-size: 1rem;
+        margin-bottom: 22px;
+    }
+    
+}
+
+:root {
+            --primary-color: #333;
+            --secondary-color: #777;
+            --accent-color: #a08c69; /* Subtle gold/brown accent for titles */
+            --background-color: #fff;
+            --light-bg: #f5f5f5; /* Background for form inputs */
+            --button-color: #a5b9b9; /* Soft, muted blue/green for button */
+            --max-width: 1100px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .page-section {
+            padding: 4rem 1rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        /* --- Section 1: Reservation Info (ID team) --- */
+        #team {
+            padding-top: 6rem;
+            padding-bottom: 2rem;
+        }
+
+        .reservation-container {
+            display: flex;
+            flex-direction: column; /* Stacked on mobile */
+            gap: 3rem;
+        }
+
+        /* Main Reservation Text Styling */
+        #team > .text:first-child h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        #team > .text:first-child h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            font-size: 1rem;
+            color: var(--secondary-color);
+            margin: 0;
+        }
+
+        /* Contact/Hours/Events Grid */
+        .contact-info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-info-grid .text {
+            /* Ensures text is left-aligned on mobile */
+            text-align: left;
+        }
+
+        .contact-info-grid h3 { /* Titles: Contact, Open Hours, Private Events */
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--secondary-color);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-info-grid h4 { /* Actual details */
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 1rem;
+            color: var(--primary-color);
+            line-height: 1.5;
+            /* Allow line breaks from HTML to be respected */
+            white-space: pre-line;
+            margin: 0;
+        }
+
+        /* --- Section 2: Contact Form (ID contact) --- */
+        #contact {
+            padding-top: 2rem;
+            padding-bottom: 8rem;
+        }
+
+        .reservation-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 900px; /* Constraints form width */
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column; /* Stacked on mobile */
+            gap: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .reservation-form input,
+        .reservation-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            background-color: var(--light-bg);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--primary-color);
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .reservation-form input:focus,
+        .reservation-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 1px var(--accent-color);
+        }
+        
+        /* Specific input placeholder styling to match the image */
+        .reservation-form input::placeholder,
+        .reservation-form textarea::placeholder {
+            color: var(--secondary-color);
+            opacity: 1; /* For cross-browser consistency */
+        }
+        
+        .reservation-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-button {
+            align-self: center;
+            padding: 1rem 3rem;
+            margin-top: 2rem;
+            background-color: var(--button-color);
+            color: var(--background-color);
+            border: none;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .submit-button:hover {
+            background-color: #8fa0a0;
+        }
+
+
+        /* --- DESKTOP STYLES (768px and up) --- */
+        @media (min-width: 768px) {
+            
+            .reservation-container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 5%;
+            }
+
+            #team > .text:first-child {
+                flex-basis: 40%;
+                /* Text alignment remains left for the main message */
+            }
+            
+            .contact-info-grid {
+                flex-basis: 50%;
+                flex-direction: row;
+                justify-content: space-between;
+                /* Three columns for contact/hours/events */
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+            
+            .contact-info-grid .text {
+                /* Center text within each contact box for a cleaner look */
+                text-align: center;
+            }
+
+            .form-row {
+                flex-direction: row; /* Inputs side-by-side */
+            }
+
+            .reservation-form input,
+            .reservation-form textarea {
+                /* Ensures inputs take up equal space in the row */
+                flex: 1;
+            }
+            
+            #team > .text:first-child h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+
+
+
+
+#footer {
+    background: #000;
+    color: #fff;
+    font-family: 'Poppins', Arial, sans-serif;
+    width: 100vw;
+    box-sizing: border-box;
+    padding: 60px 8vw 22px 8vw;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 55px;
+}
+
+.footer-item {
+    flex: 1 1 230px;
+    max-width: 340px;
+    min-width: 150px;
+    text-align: left;
+}
+
+.footer-item img {
+    width: 210px;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.footer-item h3 {
+    font-size: 1.19em;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.footer-item ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-item p,
+.footer-item li {
+    font-size: 1.08em;
+    color: #b7b7b7;
+    line-height: 1.68;
+    margin-bottom: 3px;
+    font-weight: 400;
+}
+
+.footer-uniq {
+    width: 100%;
+    text-align: left;
+    font-size: 1em;
+    color: #bdbdbd;
+    margin-top: 36px;
+    letter-spacing: 0.01em;
+}
+
+.icon {
+    width: 100%;
+    text-align: right;
+    margin-top: -20px;
+    font-size: 1.36em;
+}
+
+.icon i {
+    margin-left: 13px;
+    color: #b7b7b7;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.icon i:hover {
+    color: #21d4fd;
+}
+
+/* MOBILE STYLES */
+@media (max-width: 900px) {
+    #footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 36px 7vw 10px 7vw;
+    }
+
+    .footer-item,
+    .footer-uniq,
+    .icon {
+        width: 100%;
+        min-width: 0;
+        text-align: left;
+        margin-bottom: 24px;
+    }
+    .footer-item img { width: 120px; margin-bottom: 8px; }
+    .icon { text-align: left; margin-top: 8px; font-size: 1.19em; }
+}
+
+@media (max-width: 530px) {
+    #footer {
+        padding: 16px 4vw 5px 4vw;
+        font-size: 0.95em;
+    }
+    .footer-item h3,
+    .footer-item p,
+    .footer-item li,
+    .footer-uniq {
+        font-size: 1em;
+    }
+    .footer-item img { width: 70px; }
+}
